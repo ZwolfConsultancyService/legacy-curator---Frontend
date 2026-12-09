@@ -31,14 +31,14 @@ const serviceLinks = [
 ];
 
 const companyLinks = [
-  { name: "About Us",    path: "/about",   icon: "◈", sub: "Our story & values"          },
-  { name: "Our Founder", path: "/founder", icon: "◉", sub: "The vision behind it all"    },
-  { name: "Our team",    path: "/team",    icon: "◎", sub: "The people behind the craft" },
+  
+
 ];
 
 const leftNavLinks  = [
   { name: "Home",  path: "/" },
   { name: "Blogs", path: "/blogs" },
+  { name: "About", path: "/about" },
 ];
 
 
@@ -840,44 +840,7 @@ const Navbar = () => {
             ))}
 
             {/* Company dropdown */}
-            <div className="lc-drop-wrap" ref={companyRef}>
-              <button
-                className={`lc-drop-btn${isCompanyActive ? " active" : ""}`}
-                onClick={() => { setCompanyDropOpen(v => !v); setDropOpen(false); }}
-                aria-haspopup="true" aria-expanded={companyDropOpen}
-              >
-                Provenance
-                <ChevronDown size={11} className={`lc-chevron${companyDropOpen ? " open" : ""}`} />
-              </button>
-
-              <div className={`lc-dropdown company${companyDropOpen ? " open" : ""}`} role="menu">
-                <div className="dd-head">
-                  <div className="dd-head-left">
-                    <span className="dd-eyebrow">Who we are</span>
-                    <span className="dd-title">The Company</span>
-                  </div>
-                  <span className="dd-badge">Our Story</span>
-                </div>
-                <div className="dd-company-list">
-                  {companyLinks.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`dd-co-item${location.pathname === item.path ? " active" : ""}`}
-                      role="menuitem"
-                      onClick={() => setCompanyDropOpen(false)}
-                    >
-                      <div className="dd-co-icon">{item.icon}</div>
-                      <div className="dd-co-text">
-                        <div className="dd-co-name">{item.name}</div>
-                        <div className="dd-co-sub">{item.sub}</div>
-                      </div>
-                      <ChevronDown size={10} className="dd-co-chevron" style={{ transform: "rotate(-90deg)" }} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
+     
 
             {/* Portfolio dropdown */}
             <div className="lc-drop-wrap" ref={dropRef}>
